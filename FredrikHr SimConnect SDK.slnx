@@ -2,6 +2,18 @@
   <Configurations>
     <Platform Name="x64" />
   </Configurations>
+  <Folder Name="/..root/">
+    <File Path=".editorconfig" />
+    <File Path=".gitignore" />
+    <File Path=".gitmodules" />
+    <File Path="Directory.Build.props" />
+    <File Path="Directory.Build.targets" />
+    <File Path="Directory.Packages.props" />
+    <File Path="dotnet-tools.json" />
+    <File Path="global.json" />
+    <File Path="INSTALL.md" />
+    <File Path="LICENSE" />
+  </Folder>
   <Folder Name="/.submodules/" />
   <Folder Name="/.submodules/fredrikhr/" />
   <Folder Name="/.submodules/fredrikhr/dotnet-generichost-extensions/">

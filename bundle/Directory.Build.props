@@ -18,7 +18,7 @@
 
   <PropertyGroup>
     <MSBuildAllProjects>
-      $(MSBuildAllProjects);$(MSBuildThisFileDirectory)MsfsSdkPath.props
+      $(MSBuildAllProjects);$(MSBuildThisFileDirectory)MsfsSdkPath.props;$(MSBuildThisFileDirectory)Msfs2024SdkPath.props
     </MSBuildAllProjects>
   </PropertyGroup>
   <Import Project="$(MSBuildThisFileDirectory)MsfsSdkPath.props" />
