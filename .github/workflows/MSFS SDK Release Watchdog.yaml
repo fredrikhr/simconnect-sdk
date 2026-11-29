@@ -1,0 +1,72 @@
+name: 'MSFS SDK Release Watchdog'
+run-name: 'MSFS SDK Release actions'
+'on':
+  push:
+    branches:
+      - main
+      - 'releases/**'
+    paths:
+      - .github/workflows/MSFS SDK Release Watchdog.yaml
+      - docs/MSFS/releases.json
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+jobs:
+  preparation:
+    name: 'Read MSFS SDK Releases'
+    runs-on: ubuntu-slim
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout ref '${{ github.ref_name || github.ref }}' from repository '${{ github.repository }}'
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref }}
+      - id: releases-matrix
+        name: Create releases job-matrix
+        uses: actions/github-script@v9
+        env:
+          MSFS_RELEASES_PATH: docs/MSFS/releases.json
+        with:
+          script: |
+            const fs = require("node:fs/promises");
+            const process = require("node:process");
+            const path = require("node:path");
+            const { MSFS_RELEASES_PATH: releasesPath } = process.env;
+            const releasesText = await fs.readFile(releasesPath, "utf-8");
+            const releasesArray = /** @type {string[]} */(JSON.parse(releasesText));
+            return {
+              version: releasesArray,
+            };
+    outputs:
+      matrix: ${{ steps.releases-matrix.outputs.result }}
+  msfs-sdk:
+    name: 'MSFS SDK version ${{ matrix.version }}'
+    runs-on: windows-latest
+    permissions:
+      contents: read
+    needs: preparation
+    strategy:
+      matrix: ${{ fromJSON(needs.preparation.outputs.matrix) }}
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - name: Create temporary MSFS SDK Installer directory
+        env:
+          RUNNER_TEMP_DIRPATH: ${{ runner.temp }}
+        run: |
+          $MsfsSdkTempDirPath = Join-Path $ENV:RUNNER_TEMP_DIRPATH "MSFS_SDK_Installer"
+          New-Item -Type Directory $MsfsSdkTempDirPath
+      - name: Download MSFS SDK Core Installer version ${{ matrix.version }}
+        working-directory: ${{ runner.temp }}/MSFS_SDK_Installer
+        env:
+          MSFS_SDK_VERSION_NUMBER: ${{ matrix.version }}
+        run: |
+          [ValidateNotNullOrEmpty()][string]$MsfsVersionNumber = $ENV:MSFS_SDK_VERSION_NUMBER
+          $MsfsSdkInstallerUri = "https://sdk.flightsimulator.com/files/installers/${$MsfsVersionNumber}/MSFS_SDK_Core_Installer_${$MsfsVersionNumber}.0.msi"
+          Invoke-WebRequest $MsfsSdkInstallerUri -OutFile "MSFS_SDK_Core_Installer_${$MsfsVersionNumber}.0.msi"
+
+
