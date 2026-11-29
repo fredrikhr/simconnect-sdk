@@ -16,23 +16,11 @@ internal sealed class CliCommandDefinition : IHostedApplicationRootCommandDefini
 
     public RootCommand RootCommand { get; }
 
-    public Option<MsfsVariantTarget> TargetOption { get; }
-
     private CliCommandDefinition()
     {
-        TargetOption = new("--target", "-t")
-        {
-            Arity = ArgumentArity.ZeroOrOne,
-            Description = "Microsoft Flight Simulator variant to generate",
-            DefaultValueFactory = static (_) => MsfsVariantTarget.MSFS,
-        };
-        TargetOption.Configure<CliOptions, MsfsVariantTarget>(
-            (opts, value) => opts.Target = value
-            );
         RootCommand = new()
         {
             Description = "Generates Release notes, licesense information and .NET XML documentation comments for Microsoft Flight Simulator using the SDK documentation web portal.",
-            Options = { TargetOption },
         };
         RootCommand.UseHostExecution<CliCommandExecution>(ConfigureHost);
     }
@@ -44,8 +32,6 @@ internal sealed class CliCommandDefinition : IHostedApplicationRootCommandDefini
             hostBuilder.Environment.ContentRootPath
             );
         IServiceCollection services = hostBuilder.Services;
-        services.AddOptions<CliOptions>()
-            .BindConfiguration(nameof(CliOptions));
         services.AddSingleton<CookieContainer>();
         services.AddHttpClient<MsfsDocsWebsiteClient>()
             .ConfigurePrimaryHttpMessageHandler(MsfsDocsWebsiteClient.GetHttpMessageHandler);

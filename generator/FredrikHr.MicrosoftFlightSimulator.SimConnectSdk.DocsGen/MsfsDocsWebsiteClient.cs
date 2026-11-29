@@ -2,10 +2,7 @@ using System.Net;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 
-using FredrikHr.MicrosoftFlightSimulator.SimConnectSdk.DocsGen.CommandLine;
-
 using Microsoft.Extensions.DependencyInjection;
-using Microsoft.Extensions.Options;
 
 namespace FredrikHr.MicrosoftFlightSimulator.SimConnectSdk.DocsGen;
 
@@ -18,19 +15,13 @@ internal sealed class MsfsDocsWebsiteClient : IDisposable
     };
 
     internal static readonly Uri MsfsRootAddress = new("https://docs.flightsimulator.com/");
-    internal static readonly Uri Msfs2024RootAddress = new(MsfsRootAddress, "msfs2024/");
     private readonly HttpClient httpClient;
     public Uri BaseAddress { get; }
 
-    public MsfsDocsWebsiteClient(IOptions<CliOptions> cliOptions, HttpClient httpClient)
+    public MsfsDocsWebsiteClient(HttpClient httpClient)
     {
         this.httpClient = httpClient;
-        Uri rootAddress = cliOptions.Value.Target switch
-        {
-            MsfsVariantTarget.MSFS => MsfsRootAddress,
-            MsfsVariantTarget.MSFS2024 => Msfs2024RootAddress,
-            _ => MsfsRootAddress,
-        };
+        Uri rootAddress = MsfsRootAddress;
         BaseAddress = new(rootAddress, "html/");
         httpClient.BaseAddress = BaseAddress;
     }
@@ -114,7 +105,7 @@ internal sealed class MsfsDocsWebsiteClient : IDisposable
     }
 
     [System.Diagnostics.DebuggerDisplay($"{nameof(Key)} = {{{nameof(Key)}}}; {nameof(Name)} = {{{nameof(Name)}}}; {nameof(Type)} = {{{nameof(Type)}}}; Url = {{{nameof(RelativeUrl)}}}")]
-    private class MsfsDocsTableOfContentsRawItem
+    private sealed class MsfsDocsTableOfContentsRawItem
     {
         [JsonPropertyName("name")]
         public required string Name { get; init; }

@@ -184,7 +184,7 @@ internal sealed partial class MsfsDocsReleaseNotesProvider(
     }
 
     [DebuggerDisplay($"{nameof(Version)} = {{{nameof(Version)}}}; {nameof(Heading)} = {{{nameof(Heading)}}}")]
-    private class MsfsDocsReleaseNotesVersionPointer
+    private sealed class MsfsDocsReleaseNotesVersionPointer
     {
         public required string Heading { get; init; }
         public required Version Version { get; init; }
