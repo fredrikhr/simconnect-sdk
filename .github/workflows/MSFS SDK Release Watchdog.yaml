@@ -66,7 +66,8 @@ jobs:
           MSFS_SDK_VERSION_NUMBER: ${{ matrix.version }}
         run: |
           [ValidateNotNullOrEmpty()][string]$MsfsVersionNumber = $ENV:MSFS_SDK_VERSION_NUMBER
-          $MsfsSdkInstallerUri = "https://sdk.flightsimulator.com/files/installers/${$MsfsVersionNumber}/MSFS_SDK_Core_Installer_${$MsfsVersionNumber}.0.msi"
-          Invoke-WebRequest $MsfsSdkInstallerUri -OutFile "MSFS_SDK_Core_Installer_${$MsfsVersionNumber}.0.msi"
+          $MsfsSdkInstallerUri = "https://sdk.flightsimulator.com/files/installers/${MsfsVersionNumber}/MSFS_SDK_Core_Installer_${MsfsVersionNumber}.0.msi"
+          Write-Host "MSFS SDK Core Installer: $MsfsSdkInstallerUri"
+          Invoke-WebRequest $MsfsSdkInstallerUri -OutFile "MSFS_SDK_Core_Installer_${MsfsVersionNumber}.0.msi"
 
 
