@@ -31,6 +31,9 @@
       <Platform Project="x64" />
     </Project>
   </Folder>
+  <Folder Name="/crawler/">
+    <Project Path="crawler/FredrikHr.MicrosoftFlightSimulator.SimConnectSdk.ReleaseNotesCrawler/FredrikHr.MicrosoftFlightSimulator.SimConnectSdk.ReleaseNotesCrawler.csproj" />
+  </Folder>
   <Folder Name="/generated/" />
   <Folder Name="/generated/MSFS/">
     <File Path="generated/MSFS/.gitignore" />
@@ -45,7 +48,6 @@
       <BuildType Project="Release" />
       <Platform Project="x64" />
     </Project>
-    <Project Path="generator/FredrikHr.MicrosoftFlightSimulator.SimConnectSdk.DocsGen/FredrikHr.MicrosoftFlightSimulator.SimConnectSdk.DocsGen.csproj" />
     <Project Path="generator/FredrikHr.MicrosoftFlightSimulator.SimConnectSdk.SourceGen/FredrikHr.MicrosoftFlightSimulator.SimConnectSdk.SourceGen.csproj" />
     <Project Path="generator/FredrikHr.MicrosoftFlightSimulator2024.SimConnectSdk.ClangSharp/FredrikHr.MicrosoftFlightSimulator2024.SimConnectSdk.ClangSharp.csproj">
       <BuildType Project="Release" />
